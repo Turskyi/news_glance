@@ -13,6 +13,7 @@ const String signalLevel = 'signal_level';
 const String signalConclusion = 'signal_conclusion';
 const String signalProbability = 'signal_probability';
 const String signalCategory = 'signal_category';
+const String widgetUpdatedAt = 'widget_updated_at';
 
 String aiCacheConclusion(int checksum) {
   return 'ai_cache_${checksum}_conclusion';

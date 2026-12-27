@@ -32,6 +32,10 @@ const String appGroupIdArgKey = 'appGroupId';
 const String keyArgKey = 'key';
 const String valueArgKey = 'value';
 
+/// Background Task Keys
+const String backgroundUniqueName = 'com.newsglance.widget_update_task';
+const String backgroundTaskName = 'news_glance_widget_update';
+
 /// 24 hours
 const int defaultWidgetUpdateFrequencyMinutes = 1440;
 const int minWidgetUpdateFrequencyMinutes = 30;

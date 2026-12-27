@@ -30,7 +30,7 @@ class NewsGlanceApp extends StatelessWidget {
   final SavedNewsBloc _savedNewsBloc;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext _) {
     return MultiBlocProvider(
       providers: <SingleChildWidget>[
         BlocProvider<SettingsBloc>.value(value: _settingsBloc),
@@ -38,30 +38,30 @@ class NewsGlanceApp extends StatelessWidget {
         BlocProvider<SavedNewsBloc>.value(value: _savedNewsBloc),
       ],
       child: BlocBuilder<SettingsBloc, SettingsState>(
-        builder: (BuildContext context, SettingsState state) {
-          if (!state.isLoaded) {
+        builder: (BuildContext _, SettingsState state) {
+          if (state.isLoaded) {
+            return MaterialApp(
+              debugShowCheckedModeBanner: false,
+              title: constants.appName,
+              initialRoute: state.isOnboardingCompleted
+                  ? AppRoute.home.path
+                  : AppRoute.onboarding.path,
+              routes: _routes,
+              theme: _theme,
+              darkTheme: _darkTheme,
+              themeMode: state.themeMode,
+              locale: state.locale.value,
+              localizationsDelegates: const <LocalizationsDelegate<Object>>[
+                AppLocalizations.delegate,
+                GlobalMaterialLocalizations.delegate,
+                GlobalWidgetsLocalizations.delegate,
+                GlobalCupertinoLocalizations.delegate,
+              ],
+              supportedLocales: AppLocalizations.supportedLocales,
+            );
+          } else {
             return const SizedBox.shrink();
           }
-
-          return MaterialApp(
-            debugShowCheckedModeBanner: false,
-            title: constants.appName,
-            initialRoute: state.isOnboardingCompleted
-                ? AppRoute.home.path
-                : AppRoute.onboarding.path,
-            routes: _routes,
-            theme: _theme,
-            darkTheme: _darkTheme,
-            themeMode: state.themeMode,
-            locale: state.locale.value,
-            localizationsDelegates: const <LocalizationsDelegate<Object>>[
-              AppLocalizations.delegate,
-              GlobalMaterialLocalizations.delegate,
-              GlobalWidgetsLocalizations.delegate,
-              GlobalCupertinoLocalizations.delegate,
-            ],
-            supportedLocales: AppLocalizations.supportedLocales,
-          );
         },
       ),
     );
