@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:news_glance/application_services/blocs/news_bloc.dart';
 import 'package:news_glance/application_services/blocs/saved_briefings_bloc.dart';
 import 'package:news_glance/application_services/blocs/saved_news_bloc.dart';

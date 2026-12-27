@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:news_glance/res/constants.dart' as constants;
 
 class OnboardingPageView extends StatelessWidget {
