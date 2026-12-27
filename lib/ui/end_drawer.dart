@@ -6,6 +6,7 @@ import 'package:news_glance/l10n/app_localizations.dart';
 import 'package:news_glance/res/constants.dart' as constants;
 import 'package:news_glance/router/app_route.dart';
 import 'package:news_glance/ui/clickable_tile.dart';
+import 'package:news_glance/ui/drawer_version_tile.dart';
 import 'package:news_glance/ui/widget_settings.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -169,6 +170,8 @@ class EndDrawer extends StatelessWidget {
               title: '${l10n.address}:\n${constants.address}',
               onTap: () => _launchMap(constants.address),
             ),
+            const Divider(),
+            const DrawerVersionTile(),
           ],
         ),
       );
