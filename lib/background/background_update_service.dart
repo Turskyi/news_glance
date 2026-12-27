@@ -22,14 +22,16 @@ bool get supportsBackgroundWidgetUpdates {
   return !kIsWeb && (Platform.isAndroid || Platform.isIOS || Platform.isMacOS);
 }
 
-Future<void> setupBackgroundWidgetUpdates(int frequencyMinutes) async {
+Future<void> setupBackgroundWidgetUpdates([int? frequencyMinutes]) async {
   if (supportsBackgroundWidgetUpdates) {
     try {
       await Workmanager().initialize(callbackDispatcher);
-      final int frequency =
-          frequencyMinutes < constants.minWidgetUpdateFrequencyMinutes
-          ? constants.minWidgetUpdateFrequencyMinutes
-          : frequencyMinutes;
+      int frequency =
+          frequencyMinutes ??
+          await const HomeWidgetServiceImpl().getWidgetUpdateFrequency();
+      if (frequency < constants.minWidgetUpdateFrequencyMinutes) {
+        frequency = constants.minWidgetUpdateFrequencyMinutes;
+      }
 
       try {
         await Workmanager().registerPeriodicTask(

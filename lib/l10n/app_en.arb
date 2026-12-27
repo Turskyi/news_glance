@@ -35,7 +35,7 @@
   "usingInsight": "Using Insight",
   "usingConclusion": "Using Conclusion",
   "usingSummary": "Using Summary",
-  "every4Hours": "Every 4 hours",
+  "every8Hours": "Every 8 hours",
   "every12Hours": "Every 12 hours",
   "onceDaily": "Once daily (default)",
   "frequencySetTo": "Widget update frequency set to: {label}",

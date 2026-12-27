@@ -16,7 +16,6 @@ import 'package:news_glance/domain_services/home_widget_service.dart';
 import 'package:news_glance/domain_services/sharing_service.dart';
 import 'package:news_glance/news_glance_app.dart';
 import 'package:news_glance/res/app_theme.dart';
-import 'package:news_glance/res/constants.dart' as constants;
 import 'package:news_glance/router/routes.dart';
 
 /// The [main] is the ultimate detail — the lowest-level policy.
@@ -35,11 +34,7 @@ import 'package:news_glance/router/routes.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   if (supportsBackgroundWidgetUpdates) {
-    unawaited(
-      setupBackgroundWidgetUpdates(
-        constants.defaultWidgetUpdateFrequencyMinutes,
-      ),
-    );
+    unawaited(setupBackgroundWidgetUpdates());
   }
 
   final GetIt dependencies = di.injectDependencies();

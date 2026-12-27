@@ -305,11 +305,11 @@ abstract class AppLocalizations {
   /// **'Using Summary'**
   String get usingSummary;
 
-  /// No description provided for @every4Hours.
+  /// No description provided for @every8Hours.
   ///
   /// In en, this message translates to:
-  /// **'Every 4 hours'**
-  String get every4Hours;
+  /// **'Every 8 hours'**
+  String get every8Hours;
 
   /// No description provided for @every12Hours.
   ///
