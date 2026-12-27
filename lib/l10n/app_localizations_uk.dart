@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -115,7 +116,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get usingSummary => 'Використовується підсумок';
 
   @override
-  String get every4Hours => 'Кожні 4 години';
+  String get every8Hours => 'Кожні 8 годин';
 
   @override
   String get every12Hours => 'Кожні 12 годин';

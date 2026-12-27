@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -115,7 +116,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get usingSummary => 'Using Summary';
 
   @override
-  String get every4Hours => 'Every 4 hours';
+  String get every8Hours => 'Every 8 hours';
 
   @override
   String get every12Hours => 'Every 12 hours';

@@ -1,6 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_localizations/flutter_localizations.dart'
+    hide GlobalCupertinoLocalizations, GlobalMaterialLocalizations;
+import 'package:material_ui/material_ui.dart';
 import 'package:nested/nested.dart';
 import 'package:news_glance/application_services/blocs/saved_briefings_bloc.dart';
 import 'package:news_glance/application_services/blocs/saved_news_bloc.dart';
@@ -28,7 +30,7 @@ class NewsGlanceApp extends StatelessWidget {
   final SavedNewsBloc _savedNewsBloc;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext _) {
     return MultiBlocProvider(
       providers: <SingleChildWidget>[
         BlocProvider<SettingsBloc>.value(value: _settingsBloc),
@@ -36,30 +38,30 @@ class NewsGlanceApp extends StatelessWidget {
         BlocProvider<SavedNewsBloc>.value(value: _savedNewsBloc),
       ],
       child: BlocBuilder<SettingsBloc, SettingsState>(
-        builder: (BuildContext context, SettingsState state) {
-          if (!state.isLoaded) {
+        builder: (BuildContext _, SettingsState state) {
+          if (state.isLoaded) {
+            return MaterialApp(
+              debugShowCheckedModeBanner: false,
+              title: constants.appName,
+              initialRoute: state.isOnboardingCompleted
+                  ? AppRoute.home.path
+                  : AppRoute.onboarding.path,
+              routes: _routes,
+              theme: _theme,
+              darkTheme: _darkTheme,
+              themeMode: state.themeMode,
+              locale: state.locale.value,
+              localizationsDelegates: const <LocalizationsDelegate<Object>>[
+                AppLocalizations.delegate,
+                GlobalMaterialLocalizations.delegate,
+                GlobalWidgetsLocalizations.delegate,
+                GlobalCupertinoLocalizations.delegate,
+              ],
+              supportedLocales: AppLocalizations.supportedLocales,
+            );
+          } else {
             return const SizedBox.shrink();
           }
-
-          return MaterialApp(
-            debugShowCheckedModeBanner: false,
-            title: constants.appName,
-            initialRoute: state.isOnboardingCompleted
-                ? AppRoute.home.path
-                : AppRoute.onboarding.path,
-            routes: _routes,
-            theme: _theme,
-            darkTheme: _darkTheme,
-            themeMode: state.themeMode,
-            locale: state.locale.value,
-            localizationsDelegates: const <LocalizationsDelegate<Object>>[
-              AppLocalizations.delegate,
-              GlobalMaterialLocalizations.delegate,
-              GlobalWidgetsLocalizations.delegate,
-              GlobalCupertinoLocalizations.delegate,
-            ],
-            supportedLocales: AppLocalizations.supportedLocales,
-          );
         },
       ),
     );

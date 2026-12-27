@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:news_glance/domain_models/actionable_insight.dart';
 import 'package:news_glance/l10n/app_localizations.dart';
 import 'package:news_glance/ui/signal_card_style.dart';

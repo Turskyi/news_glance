@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:news_glance/ui/time_ago_formatter.dart';
 
 class ArticleTimestampTag extends StatelessWidget {

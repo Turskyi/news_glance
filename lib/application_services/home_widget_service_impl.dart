@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:home_widget/home_widget.dart';
 import 'package:injectable/injectable.dart';
+import 'package:news_glance/background/background_update_service.dart';
 import 'package:news_glance/domain_models/actionable_insight.dart';
 import 'package:news_glance/domain_services/home_widget_service.dart';
 import 'package:news_glance/res/constants.dart' as constants;
@@ -103,6 +104,12 @@ class HomeWidgetServiceImpl implements HomeWidgetService {
       );
     }
 
+    // Save timestamp of widget content update
+    await saveWidgetData<String>(
+      storage_keys.widgetUpdatedAt,
+      DateTime.now().toIso8601String(),
+    );
+
     // Save widget update frequency if provided
     if (widgetUpdateFrequencyMinutes != null &&
         widgetUpdateFrequencyMinutes > 0) {
@@ -151,6 +158,12 @@ class HomeWidgetServiceImpl implements HomeWidgetService {
       insight.category.value,
     );
 
+    // Save timestamp of widget content update
+    await saveWidgetData<String>(
+      storage_keys.widgetUpdatedAt,
+      DateTime.now().toIso8601String(),
+    );
+
     // Save widget update frequency if provided
     if (widgetUpdateFrequencyMinutes != null &&
         widgetUpdateFrequencyMinutes > 0) {
@@ -183,6 +196,9 @@ class HomeWidgetServiceImpl implements HomeWidgetService {
       'HomeWidgetService setWidgetUpdateFrequency: $frequency minutes '
       '(requested: $frequencyMinutes).',
     );
+    if (supportsBackgroundWidgetUpdates) {
+      await setupBackgroundWidgetUpdates(frequency);
+    }
     return saveWidgetData<int>(storage_keys.widgetUpdateFrequency, frequency);
   }
 

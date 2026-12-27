@@ -1,11 +1,12 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:home_widget/home_widget.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:news_glance/application_services/blocs/news_bloc.dart';
 import 'package:news_glance/application_services/settings_bloc.dart';
 import 'package:news_glance/domain_models/conclusion_ui_style.dart';
 import 'package:news_glance/l10n/app_localizations.dart';
+import 'package:news_glance/ui/pin_widget_section.dart';
 
 class WidgetSettings extends StatefulWidget {
   const WidgetSettings({super.key});
@@ -65,8 +66,8 @@ class _WidgetSettingsState extends State<WidgetSettings> {
                       ),
                       const SizedBox(height: 12),
                       RadioListTile<int>(
-                        title: Text(l10n.every4Hours),
-                        value: 240,
+                        title: Text(l10n.every8Hours),
+                        value: 480,
                         enabled: !_isSaving,
                         controlAffinity: ListTileControlAffinity.leading,
                         contentPadding: const EdgeInsets.symmetric(
@@ -147,7 +148,7 @@ class _WidgetSettingsState extends State<WidgetSettings> {
                 ),
               ),
               if (_isRequestPinWidgetSupported) ...<Widget>[
-                _PinWidgetSection(l10n: l10n),
+                PinWidgetSection(l10n: l10n),
               ],
             ],
           );
@@ -282,8 +283,8 @@ class _WidgetSettingsState extends State<WidgetSettings> {
 
   String _getFrequencyLabel(AppLocalizations l10n, int minutes) {
     String label = '';
-    if (minutes == 240) {
-      label = l10n.every4Hours;
+    if (minutes == 480) {
+      label = l10n.every8Hours;
     } else if (minutes == 720) {
       label = l10n.every12Hours;
     } else if (minutes == 1440) {
@@ -294,56 +295,5 @@ class _WidgetSettingsState extends State<WidgetSettings> {
       return l10n.frequencySetTo(label);
     }
     return l10n.frequencyChanged;
-  }
-}
-
-class _PinWidgetSection extends StatelessWidget {
-  const _PinWidgetSection({required this.l10n});
-
-  final AppLocalizations l10n;
-
-  @override
-  Widget build(BuildContext context) {
-    final TextTheme textTheme = Theme.of(context).textTheme;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: <Widget>[
-        const Divider(),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-          child: Text(
-            l10n.pinWidget,
-            style: TextStyle(
-              fontSize: textTheme.titleLarge?.fontSize,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-        ),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: Text(l10n.pinWidgetDescription, style: textTheme.bodySmall),
-        ),
-        const SizedBox(height: 12),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-          child: SizedBox(
-            width: double.infinity,
-            child: ElevatedButton.icon(
-              onPressed: () => HomeWidget.requestPinWidget(
-                qualifiedAndroidName: 'com.turskyi.news_glance.NewsWidget',
-              ),
-              icon: const Icon(Icons.push_pin_outlined),
-              label: Text(l10n.pinWidget),
-              style: ElevatedButton.styleFrom(
-                padding: const EdgeInsets.symmetric(vertical: 12),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
-                ),
-              ),
-            ),
-          ),
-        ),
-      ],
-    );
   }
 }

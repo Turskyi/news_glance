@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--suppress AndroidUnknownAttribute -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     package="com.turskyi.news_glance"
-    android:versionCode="15"
-    android:versionName="0.1.5">
+    android:versionCode="16"
+    android:versionName="0.1.6">
 
     <queries>
         <intent>
@@ -12,6 +13,7 @@
         <intent>
             <action android:name="android.intent.action.VIEW" />
             <category android:name="android.intent.category.BROWSABLE" />
+            <!--suppress AndroidUnknownAttribute -->
             <data android:scheme="https" />
         </intent>
         <intent>

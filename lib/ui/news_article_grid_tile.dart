@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:news_glance/domain_models/news_article.dart';
 import 'package:news_glance/router/app_route.dart';
 import 'package:news_glance/ui/article_text_content.dart';

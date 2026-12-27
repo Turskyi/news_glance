@@ -66,6 +66,18 @@ no unused variables or methods, and no commented-out code, all variables,
 methods, and resource IDs are descriptively named such that another developer
 reading the code can easily understand their function.
 
+## AI Caching & Request Frequency
+
+To avoid redundant requests to the AI backend and optimize network/battery usage, News Glance implements a multi-layer caching and request strategy:
+
+### Caching Strategy
+- **In-Memory Caching (`NewsBloc`):** AI outputs (conclusions, summaries, and actionable insights) are cached in memory alongside a news checksum (`ComputeNewsChecksum`). Switching UI styles or regenerating insights when the underlying news articles have not changed reuses the in-memory cache with zero network/AI calls.
+- **Persistent Caching (`SharedPreferences`):** AI responses are persisted locally using `SharedPreferences` (managed via keys in `lib/res/storage_keys.dart`), ensuring that cached insights remain available across app restarts and background syncs.
+
+### Request Frequency & Background Sync
+- **Foreground (User-Driven):** Requests are made when opening the app or manually tapping refresh (`LoadNewsEvent`). If articles match the cached checksum, no new AI request is triggered.
+- **Background (Widget Updates):** Periodic background sync via `Workmanager` updates home and notification center widgets. The frequency is user-configurable in settings (with a minimum of 30 minutes and a default of 24 hours / 1440 minutes). Background updates verify cached insights per news checksum before making any AI requests.
+
 # Getting Started
 
 **News Glance** is an open source project and welcomes contributions from

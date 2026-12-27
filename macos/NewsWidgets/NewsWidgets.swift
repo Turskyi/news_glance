@@ -21,7 +21,8 @@ struct Provider: TimelineProvider {
             probability: 0,
             category: "GENERAL",
             style: "insight",
-            locale: "en"
+            locale: "en",
+            updatedAt: Date()
         )
     }
 
@@ -36,6 +37,18 @@ struct Provider: TimelineProvider {
             let widgetStyle = userDefaults?.string(forKey: "widget_style") ?? "insight"
             let locale = userDefaults?.string(forKey: "locale") ?? "en"
 
+            let updatedAtString = userDefaults?.string(forKey: "widget_updated_at")
+            let updatedAtDate: Date? = {
+                guard let str = updatedAtString else { return nil }
+                let formatter = ISO8601DateFormatter()
+                formatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+                if let date = formatter.date(from: str) {
+                    return date
+                }
+                formatter.formatOptions = [.withInternetDateTime]
+                return formatter.date(from: str)
+            }()
+
             if widgetStyle == "conclusion" {
                 // Legacy "conclusion" style uses headline_title / headline_description
                 let desc = userDefaults?.string(forKey: "headline_description") ?? userDefaults?.string(forKey: "signal_conclusion") ?? "No insight available"
@@ -46,7 +59,8 @@ struct Provider: TimelineProvider {
                     probability: 0,
                     category: "GENERAL",
                     style: "conclusion",
-                    locale: locale
+                    locale: locale,
+                    updatedAt: updatedAtDate
                 )
             } else if widgetStyle == "summary" {
                 let summary = userDefaults?.string(forKey: "signal_conclusion") ?? "No summary available"
@@ -57,7 +71,8 @@ struct Provider: TimelineProvider {
                     probability: 0,
                     category: "GENERAL",
                     style: "summary",
-                    locale: locale
+                    locale: locale,
+                    updatedAt: updatedAtDate
                 )
             } else {
                 let level = userDefaults?.string(forKey: "signal_level") ?? "NEUTRAL"
@@ -71,7 +86,8 @@ struct Provider: TimelineProvider {
                     probability: probability,
                     category: category,
                     style: "insight",
-                    locale: locale
+                    locale: locale,
+                    updatedAt: updatedAtDate
                 )
             }
         }
@@ -165,6 +181,8 @@ struct NewsWidgetsEntryView: View {
     @Environment(\.widgetFamily) var family
 
     var body: some View {
+        let displayDate = entry.updatedAt ?? entry.date
+
         // If the user selected the legacy "conclusion" style, render the legacy layout
         if entry.style == "conclusion" {
             ZStack {
@@ -195,7 +213,7 @@ struct NewsWidgetsEntryView: View {
                         formatter.dateFormat = "MMM d, h:mm a"
                         return formatter
                     }()
-                    let formattedDate = dateFormatter.string(from: entry.date)
+                    let formattedDate = dateFormatter.string(from: displayDate)
 
                     Text("News Glance\nfrom \(formattedDate)")
                         .font(.system(size: family == .systemSmall ? 8 : 9, weight: .medium))
@@ -249,7 +267,7 @@ struct NewsWidgetsEntryView: View {
                             formatter.dateFormat = "HH:mm"
                             return formatter
                         }()
-                        Text("News Glance • \(dateFormatter.string(from: entry.date))")
+                        Text("News Glance • \(dateFormatter.string(from: displayDate))")
                             .font(.system(size: 8, weight: .bold))
                             .foregroundColor(.white.opacity(0.35))
                         Spacer()
@@ -267,7 +285,7 @@ struct NewsWidgetsEntryView: View {
                 formatter.dateFormat = family == .systemSmall ? "h:mm a" : "MMM d, h:mm a"
                 return formatter
             }()
-            let formattedDate = dateFormatter.string(from: entry.date)
+            let formattedDate = dateFormatter.string(from: displayDate)
 
             ZStack {
                 RoundedRectangle(cornerRadius: 12)
@@ -381,10 +399,10 @@ struct NewsWidgets: Widget {
 #Preview(as: .systemMedium) {
     NewsWidgets()
 } timeline: {
-    SignalEntry(date: .now, level: "CRITICAL", conclusion: "Market volatility alert: Major indices showing sharp declines", probability: 92, category: "FINANCE", style: "insight", locale: "en")
-    SignalEntry(date: .now, level: "WARNING", conclusion: "Flight delays reported at major airports due to weather", probability: 78, category: "TRAVEL", style: "insight", locale: "en")
-    SignalEntry(date: .now, level: "ADVISORY", conclusion: "Tech sector showing recovery, consider taking positions", probability: 65, category: "FINANCE", style: "insight", locale: "en")
-    SignalEntry(date: .now, level: "NEUTRAL", conclusion: "## The Vibe Check\nMarkets stable, no immediate action required today", probability: 0, category: "GENERAL", style: "summary", locale: "en")
+    SignalEntry(date: .now, level: "CRITICAL", conclusion: "Market volatility alert: Major indices showing sharp declines", probability: 92, category: "FINANCE", style: "insight", locale: "en", updatedAt: .now)
+    SignalEntry(date: .now, level: "WARNING", conclusion: "Flight delays reported at major airports due to weather", probability: 78, category: "TRAVEL", style: "insight", locale: "en", updatedAt: .now)
+    SignalEntry(date: .now, level: "ADVISORY", conclusion: "Tech sector showing recovery, consider taking positions", probability: 65, category: "FINANCE", style: "insight", locale: "en", updatedAt: .now)
+    SignalEntry(date: .now, level: "NEUTRAL", conclusion: "## The Vibe Check\nMarkets stable, no immediate action required today", probability: 0, category: "GENERAL", style: "summary", locale: "en", updatedAt: .now)
 }
 
 // MARK: - Entry Model
@@ -396,6 +414,7 @@ struct SignalEntry: TimelineEntry {
     let category: String
     let style: String
     let locale: String
+    let updatedAt: Date?
 }
 
 func parseMarkdown(_ markdown: String) -> (String?, String) {
@@ -413,4 +432,3 @@ func parseMarkdown(_ markdown: String) -> (String?, String) {
 
     return (header, contentLines.joined(separator: "\n").trimmingCharacters(in: .whitespacesAndNewlines))
 }
-

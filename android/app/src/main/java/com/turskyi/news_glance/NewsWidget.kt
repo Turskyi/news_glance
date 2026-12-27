@@ -26,6 +26,7 @@ private const val KEY_SIGNAL_CONCLUSION = "signal_conclusion"
 private const val KEY_SIGNAL_LEVEL = "signal_level"
 private const val KEY_SIGNAL_PROBABILITY = "signal_probability"
 private const val KEY_SIGNAL_CATEGORY = "signal_category"
+private const val KEY_WIDGET_UPDATED_AT = "widget_updated_at"
 
 // Supported Locales
 private const val LOCALE_EN = "en"
@@ -112,6 +113,16 @@ internal fun getSignalStyle(level: String?): SignalStyle {
     }
 }
 
+internal fun parseUpdatedAt(updatedAtString: String?): Date {
+    if (updatedAtString == null) return Date()
+    return try {
+        val format = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.US)
+        format.parse(updatedAtString) ?: Date()
+    } catch (_: Throwable) {
+        Date()
+    }
+}
+
 @SuppressLint("ObsoleteSdkInt")
 @RequiresApi(Build.VERSION_CODES.CUPCAKE)
 internal fun updateAppWidget(
@@ -130,6 +141,9 @@ internal fun updateAppWidget(
     )
     val isUkrainian: Boolean = localeString.startsWith(LOCALE_UK)
     val fromLabel: String = if (isUkrainian) "від" else "from"
+
+    val updatedAtString: String? = widgetData.getString(KEY_WIDGET_UPDATED_AT, null)
+    val updateDate: Date = parseUpdatedAt(updatedAtString)
 
     val layoutRes = when (widgetStyle) {
         STYLE_CONCLUSION -> R.layout.news_widget_conclusion
@@ -164,7 +178,7 @@ internal fun updateAppWidget(
                 // match legacy style.
                 val dateFormatTitle =
                     SimpleDateFormat("yyyy-MM-dd", locale)
-                val formattedDateTitle = dateFormatTitle.format(Date())
+                val formattedDateTitle = dateFormatTitle.format(updateDate)
                 val titleToShow = "News Glance $fromLabel $formattedDateTitle"
 
                 // Map conclusion style into headline views (white text for
@@ -188,7 +202,7 @@ internal fun updateAppWidget(
                 val dateFormatConclusion =
                     SimpleDateFormat("MMM d, h:mm a", locale)
                 val formattedDateConclusion =
-                    dateFormatConclusion.format(Date())
+                    dateFormatConclusion.format(updateDate)
                 val timestampTextConclusion =
                     "News Glance\n$fromLabel $formattedDateConclusion"
                 setTextViewText(
@@ -275,7 +289,7 @@ internal fun updateAppWidget(
                 // branding footer (summary layout)
                 val dateFormat =
                     SimpleDateFormat("HH:mm", locale)
-                val formattedDate = dateFormat.format(Date())
+                val formattedDate = dateFormat.format(updateDate)
                 val timestampText = "News Glance • $formattedDate"
                 setTextViewText(R.id.widget_timestamp, timestampText)
 
@@ -346,7 +360,7 @@ internal fun updateAppWidget(
                 // Set branding footer with timestamp
                 val dateFormat =
                     SimpleDateFormat("MMM d, h:mm a", locale)
-                val formattedDate = dateFormat.format(Date())
+                val formattedDate = dateFormat.format(updateDate)
                 val timestampText = "News Glance\n$fromLabel $formattedDate"
                 setTextViewText(R.id.widget_timestamp, timestampText)
                 setTextColor(R.id.widget_timestamp, style.textColor)
